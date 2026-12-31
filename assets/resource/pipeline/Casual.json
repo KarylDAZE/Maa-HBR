@@ -1,14 +1,15 @@
 {
     "StartCasual": {
         "action": "Click",
-        "recognition": "OCR",
-        "expected": "休闲",
+        "recognition": "TemplateMatch",
+        "template": "HomeCasualButton.png",
         "roi": [
-            326,
-            558,
-            954,
-            162
+            1160,
+            250,
+            110,
+            90
         ],
+        "threshold": 0.8,
         "post_wait_freezes": 500,
         "next": [
             "EnterArtsBattle",
@@ -45,7 +46,8 @@
             83
         ],
         "next": [
-            "SelectArtsBattleNormal"
+            "SelectArtsBattleNormal",
+            "[JumpBack]ClickScreen"
         ]
     },
     "SelectArtsBattleNormal": {
