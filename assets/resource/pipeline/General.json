@@ -137,7 +137,8 @@
             "[JumpBack]OK",
             "[JumpBack]Cancel",
             "[JumpBack]SkipTimeLimitShop",
-            "[JumpBack]GetCommonReward"
+            "[JumpBack]GetCommonReward",
+            "[JumpBack]DrawLots"
         ],
         "timeout": 300000
     },
@@ -371,6 +372,19 @@
             337,
             679,
             383
+        ],
+        "action": "Click",
+        "pre_wait_freezes": 500,
+        "post_wait_freezes": 500
+    },
+    "DrawLots": {
+        "recognition": "OCR",
+        "expected": "抽签",
+        "roi": [
+            394,
+            545,
+            512,
+            122
         ],
         "action": "Click",
         "pre_wait_freezes": 500,
