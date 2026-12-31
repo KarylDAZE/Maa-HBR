@@ -4,10 +4,10 @@
         "recognition": "TemplateMatch",
         "template": "HomeCasualButton.png",
         "roi": [
-            1160,
-            250,
-            110,
-            90
+            1141,
+            227,
+            136,
+            137
         ],
         "threshold": 0.8,
         "post_wait_freezes": 500,
