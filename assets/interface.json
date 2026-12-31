@@ -55,13 +55,7 @@
             ],
             "pipeline_override": {
                 "SelectStageType": {
-                    "expected": "棱镜战",
-                    "roi": [
-                        724,
-                        517,
-                        103,
-                        45
-                    ]
+                    "expected": "^棱镜战$"
                 }
             },
             "default_check": false,
@@ -749,17 +743,19 @@
                     "pipeline_override": {
                         "AtConfirmConsumeRate": {
                             "next": [
+                                "APZeroGuard",
                                 "ClearAP",
+                                "StartFight",
                                 "APOK"
                             ]
                         },
                         "APOK": {
                             "next": [
+                                "ApNotEnough",
                                 "APOK",
                                 "HasSelectedUnit",
                                 "UnitList",
-                                "StartFight",
-                                "ApNotEnough"
+                                "StartFight"
                             ]
                         },
                         "ApNotEnough": {
@@ -770,11 +766,8 @@
                 {
                     "name": "1",
                     "pipeline_override": {
-                        "AtConfirmConsumeRate": {
-                            "next": "APOK"
-                        },
                         "ConsumeNAPs": {
-                            "expected": "1"
+                            "expected": "1$"
                         }
                     }
                 },
@@ -782,7 +775,7 @@
                     "name": "2",
                     "pipeline_override": {
                         "ConsumeNAPs": {
-                            "expected": "2"
+                            "expected": "2$"
                         }
                     }
                 },
@@ -790,7 +783,7 @@
                     "name": "3",
                     "pipeline_override": {
                         "ConsumeNAPs": {
-                            "expected": "3"
+                            "expected": "3$"
                         }
                     }
                 },
@@ -798,7 +791,7 @@
                     "name": "4",
                     "pipeline_override": {
                         "ConsumeNAPs": {
-                            "expected": "4"
+                            "expected": "4$"
                         }
                     }
                 },
@@ -806,7 +799,7 @@
                     "name": "5",
                     "pipeline_override": {
                         "ConsumeNAPs": {
-                            "expected": "5"
+                            "expected": "5$"
                         }
                     }
                 }
@@ -1154,9 +1147,10 @@
                     "name": "体力(不足时使用体力石)",
                     "pipeline_override": {
                         "UseAPOrTickets": {
-                            "template": [
-                                "ConsumeAp.png"
-                            ]
+                            "expected": "^体力$"
+                        },
+                        "APZeroGuard": {
+                            "enabled": true
                         }
                     }
                 },
@@ -1164,9 +1158,10 @@
                     "name": "体力(不足时使用备用体力)",
                     "pipeline_override": {
                         "UseAPOrTickets": {
-                            "template": [
-                                "ConsumeAp.png"
-                            ]
+                            "expected": "^体力$"
+                        },
+                        "APZeroGuard": {
+                            "enabled": true
                         },
                         "ConsumeAPStones": {
                             "expected": "消耗备用体力"
@@ -1177,9 +1172,7 @@
                     "name": "备用体力",
                     "pipeline_override": {
                         "UseAPOrTickets": {
-                            "template": [
-                                "ConsumeBackupAp.png"
-                            ]
+                            "expected": "^备用体力$"
                         }
                     }
                 },
@@ -1187,9 +1180,7 @@
                     "name": "体力石",
                     "pipeline_override": {
                         "UseAPOrTickets": {
-                            "template": [
-                                "ConsumeApStone.png"
-                            ]
+                            "expected": "^体力石$"
                         }
                     }
                 },
@@ -1197,11 +1188,7 @@
                     "name": "入场券",
                     "pipeline_override": {
                         "UseAPOrTickets": {
-                            "template": [
-                                "ConsumeDungeonTicket.png",
-                                "ConsumePrismTicket.png",
-                                "ConsumeOrbTicket.png"
-                            ]
+                            "expected": "入场券$"
                         }
                     }
                 }

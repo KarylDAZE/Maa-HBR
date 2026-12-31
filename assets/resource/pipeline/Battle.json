@@ -56,17 +56,11 @@
         "recognition": "OCR",
         "roi": [
             0,
-            220,
+            150,
             1280,
-            500
+            570
         ],
         "action": "Click",
-        "target_offset": [
-            0,
-            -45,
-            -20,
-            0
-        ],
         "post_wait_freezes": 500,
         "next": [
             "SelectBoss",
@@ -106,7 +100,7 @@
         "expected": "活动棱镜战",
         "post_wait_freezes": 500,
         "next": [
-            "TopLevel"
+            "UseAPOrTickets"
         ]
     },
     "SelectOrbBossType": {
@@ -136,15 +130,9 @@
             ]
         ],
         "action": "Click",
-        "target_offset": [
-            796,
-            21,
-            -172,
-            -2
-        ],
         "post_wait_freezes": 500,
         "next": [
-            "TopLevel"
+            "UseAPOrTickets"
         ]
     },
     "SelectOrbBoss": {
@@ -301,15 +289,17 @@
         ]
     },
     "UseAPOrTickets": {
-        "recognition": "TemplateMatch",
+        "recognition": "OCR",
         "roi": [
-            253,
-            297,
-            784,
-            98
+            230,
+            340,
+            1000,
+            110
         ],
+        "expected": "^体力$",
         "threshold": 0.8,
         "action": "Click",
+        "post_wait_freezes": 500,
         "next": [
             "AtConfirmConsumeRate",
             "[JumpBack]OK"
@@ -318,57 +308,82 @@
     "AtConfirmConsumeRate": {
         "recognition": "OCR",
         "roi": [
-            469,
-            457,
-            155,
-            83
+            470,
+            465,
+            590,
+            75
         ],
         "expected": "奖励倍率",
-        "next": [
-            "AddAP"
-        ]
-    },
-    "ClearAP": {
-        "recognition": "TemplateMatch",
-        "roi": [
-            898,
-            434,
-            156,
-            157
-        ],
-        "action": "Click",
-        "template": "ClearAp.png",
-        "threshold": 0.9,
-        "next": [
-            "APOK"
-        ]
-    },
-    "AddAP": {
-        "recognition": "TemplateMatch",
-        "template": "AddAp.png",
-        "roi": [
-            810,
-            432,
-            159,
-            160
-        ],
-        "action": "Click",
         "next": [
             "ConsumeNAPs",
             "AddAP"
         ]
     },
+    "APZeroGuard": {
+        "recognition": "OCR",
+        "roi": [
+            1180,
+            430,
+            35,
+            23
+        ],
+        "expected": "^0$",
+        "enabled": false,
+        "action": "DoNothing",
+        "next": [
+            "ForceGoBackHomepage"
+        ]
+    },
+    "ClearAP": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            860,
+            455,
+            380,
+            100
+        ],
+        "action": "Click",
+        "template": [
+            "RewardMultiplierMax.png",
+            "RewardMultiplierMaxConfirm.png"
+        ],
+        "threshold": 0.9,
+        "post_wait_freezes": 500,
+        "next": [
+            "StartFight",
+            "APOK"
+        ]
+    },
+    "AddAP": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "RewardMultiplierPlus.png",
+            "RewardMultiplierPlusConfirm.png"
+        ],
+        "roi": [
+            860,
+            455,
+            380,
+            100
+        ],
+        "action": "Click",
+        "post_wait_freezes": 500,
+        "next": [
+            "AtConfirmConsumeRate"
+        ]
+    },
     "ConsumeNAPs": {
         "recognition": "OCR",
         "roi": [
-            704,
-            446,
-            34,
-            96
+            650,
+            460,
+            400,
+            80
         ],
-        "expected": "1",
+        "expected": "1$",
         "action": "DoNothing",
         "next": [
+            "StartFight",
             "APOK"
         ]
     },
@@ -377,10 +392,11 @@
         "action": "Click",
         "expected": "OK",
         "post_wait_freezes": 500,
+        "post_delay": 800,
         "next": [
+            "HasSelectedUnit",
             "ConsumeAPStones",
             "APOK",
-            "HasSelectedUnit",
             "UnitList",
             "StartFight"
         ]
