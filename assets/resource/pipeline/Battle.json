@@ -23,7 +23,9 @@
         ],
         "post_wait_freezes": 500,
         "next": [
-            "SelectStageType",
+            "SelectStoryChapter",
+            "EarlierChapter",
+            "PreviousStory",
             "MainStory"
         ]
     },

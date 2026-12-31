@@ -1096,28 +1096,19 @@
                 {
                     "name": "主线第二章Day25 4:00",
                     "pipeline_override": {
-                        "SelectStageType": {
-                            "expected": "追溯过去",
-                            "next": [
-                                "SelectStory",
-                                "[JumpBack]PreviousStory",
-                                "[JumpBack]NextStory"
-                            ]
+                        "SelectStoryChapter": {
+                            "expected": "^第二章$"
                         },
-                        "SelectStory": {
-                            "expected": "第二章"
-                        },
-                        "PreviousStory": {
-                            "expected": [
-                                "第三章",
-                                "第四章",
-                                "第五章"
-                            ]
-                        },
-                        "NextStory": {
+                        "EarlierChapter": {
                             "expected": [
                                 "序章",
                                 "第一章"
+                            ]
+                        },
+                        "SelectStageType": {
+                            "expected": "追溯过去",
+                            "next": [
+                                "SelectDay"
                             ]
                         },
                         "SelectDay": {

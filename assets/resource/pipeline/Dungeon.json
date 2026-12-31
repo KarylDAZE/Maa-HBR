@@ -1,55 +1,63 @@
 {
-    "SelectStory": {
+    "SelectStoryChapter": {
         "recognition": "OCR",
         "roi": [
-            488,
-            405,
-            313,
-            137
+            50,
+            330,
+            280,
+            90
         ],
-        "action": "Click",
-        "pre_wait_freezes": 500,
+        "expected": "^第二章$",
         "post_wait_freezes": 500,
         "next": [
-            "SelectStory",
-            "SelectDay",
-            "[JumpBack]PreviousDay",
-            "[JumpBack]NextDay"
+            "SelectStageType"
+        ]
+    },
+    "EarlierChapter": {
+        "recognition": "OCR",
+        "roi": [
+            50,
+            330,
+            280,
+            90
+        ],
+        "expected": [
+            "序章",
+            "第一章"
+        ],
+        "next": [
+            "NextStory"
         ]
     },
     "PreviousStory": {
-        "recognition": "OCR",
-        "roi": [
-            488,
-            405,
-            313,
-            137
-        ],
         "action": "Click",
         "target": [
-            337,
-            279,
-            51,
-            86
+            150,
+            285,
+            55,
+            30
         ],
-        "post_wait_freezes": 500
+        "post_wait_freezes": 500,
+        "next": [
+            "SelectStoryChapter",
+            "EarlierChapter",
+            "PreviousStory"
+        ]
     },
     "NextStory": {
-        "recognition": "OCR",
-        "roi": [
-            488,
-            405,
-            313,
-            137
-        ],
         "action": "Click",
         "target": [
-            892,
-            279,
-            51,
-            86
+            150,
+            433,
+            58,
+            30
         ],
-        "post_wait_freezes": 500
+        "post_wait_freezes": 500,
+        "next": [
+            "SelectStoryChapter",
+            "EarlierChapter",
+            "NextStory"
+        ]
     },
     "SelectDay": {
         "recognition": "OCR",
